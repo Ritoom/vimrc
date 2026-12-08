@@ -3,25 +3,34 @@
 " You can find a list of commands here: https://jb.gg/h38q75
 " Find more examples here: https://jb.gg/share-ideavimrc
 
+
 " Source your .vimrc
-source ~/.vimrc
+" source ~/.vimrc
 
 "" -- Suggested options --
 " Show a few lines of context around the cursor. Note that this makes the
 " text scroll if you mouse-click near the start or end of the window.
+let mapleader=" "
 set scrolloff=5
 
-set hlsearch
 " Do incremental searching.
 set incsearch
+set hlsearch
+set ignorecase
+set smartcase
+" Do incremental searching.
+" set incsearch
 
-set tabstop=4
-set softtabstop=4
-set shiftwidth=4
+set ideajoin
 
+" set tabstop=4
+" set softtabstop=4
+" set shiftwidth=4
 
 " Don't use Ex mode, use Q for formatting.
 map Q gq
+map [b :bprevious<CR>
+map ]b :bnext<CR>
 
 " --- Enable IdeaVim plugins https://jb.gg/ideavim-plugins
 
@@ -29,7 +38,6 @@ map Q gq
 Plug 'machakann/vim-highlightedyank'
 " Commentary plugin
 Plug 'tpope/vim-commentary'
-
 
 "" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
 "" Map \r to the Reformat Code action
@@ -42,9 +50,70 @@ Plug 'tpope/vim-commentary'
 "map \b <Action>(ToggleLineBreakpoint)
 Plug 'tpope/vim-surround'
 Plug 'preservim/nerdtree'
+Plug 'easymotion/vim-easymotion'
+
+set highlightedyank
+
+" 按 Esc 清除搜索高亮
+nnoremap <Esc> :nohlsearch<CR>
 
 set clipboard+=unnamed
 set keep-english-in-normal
 
 set which-key
-set timeoutlen=1000
+" disable the timeout option
+set notimeout
+
+" increase the timeoutlen (default: 1000), don't add space around the equal sign
+set timeoutlen=5000
+" let g:WhichKey_ShowVimActions="false"
+
+set shell
+set showcmd
+set ideastatusicon
+
+set quickscope
+set peekaboo
+
+" --- 标签页切换（比 Ctrl+Tab 快得多） ---
+" Shift+H 切换到左边的标签页，Shift+L 切换到右边的标签页
+nmap H <Action>(PreviousTab)
+nmap L <Action>(NextTab)
+" 空格 + x 关闭当前标签页
+nmap <leader>x <Action>(CloseContent)
+
+" --- 代码导航（极度高频，完全对齐现代 Vim 习惯） ---
+" gd: 跳转到定义 (Goto Declaration)
+nmap gd <Action>(GotoDeclaration)
+" gi: 跳转到实现类 (Goto Implementation)
+nmap gi <Action>(GotoImplementation)
+" gr: 查找所有引用 (Find Usages)
+nmap gr <Action>(FindUsages)
+
+" --- 搜索与查找 (f = Find) ---
+" 空格 + f + f: 按文件名搜索 (替代 Ctrl+Shift+N)
+nmap <leader>ff <Action>(GotoFile)
+" 空格 + f + g: 全局文本搜索 (替代 Ctrl+Shift+F)
+nmap <leader>fg <Action>(FindInPath)
+" 空格 + f + r: 查看最近打开的文件 (替代 Ctrl+E)
+nmap <leader>fr <Action>(RecentFiles)
+" 空格 + f + s: 查看当前类的所有方法结构 (替代 Ctrl+F12)
+nmap <leader>fs <Action>(FileStructurePopup)
+
+" --- 代码重构与修复 (c = Code / r = Refactor) ---
+" 空格 + r + n: 智能重命名 (替代 Shift+F6)
+nmap <leader>rn <Action>(RenameElement)
+" 空格 + f + m: 格式化代码 (替代 Ctrl+Alt+L)
+nmap <leader>fm <Action>(ReformatCode)
+" 空格 + c + a: 万能意图修复 (替代 Alt+Enter)
+nmap <leader>ca <Action>(ShowIntentionActions)
+
+" --- 窗口与运行 ---
+" 空格 + e: 打开/定位到左侧项目目录树
+nmap <leader>e :NERDTreeFind<CR>
+" 空格 + r + r: 运行当前程序
+nmap <leader>rr <Action>(Run)
+" 空格 + d + d: 调试当前程序
+nmap <leader>dd <Action>(Debug)
+" 空格 + t: 打开/关闭底部终端
+nmap <leader>t <Action>(ActivateTerminalToolWindow)
